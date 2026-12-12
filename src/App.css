@@ -1,0 +1,31 @@
+
+.app { font-family: sans-serif; padding: 20px; }
+.box { border: 2px solid #555; border-radius: 10px; padding: 12px; }
+.squares { display: flex; flex-wrap: wrap; gap: 6px; }
+.sq { width: 28px; height: 28px; border-radius: 6px; }
+.veg { background: #3cb371; }
+.nonveg { background: #e0533d; }
+
+.boxes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.boxes .box { min-width: 160px; }
+select { padding: 4px 8px; font-size: 16px; }
+
+
+.toolbar { margin-bottom: 12px; }
+.filters { margin: 12px 0; padding: 10px; background: #f3f3f3; border-radius: 8px; }
+.filters h3 { margin: 0 0 8px; }
+.rule { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+button { padding: 4px 10px; font-size: 15px; cursor: pointer; }
+.dim { opacity: 0.12; }
+
+
+.subboxes { display: flex; flex-wrap: wrap; gap: 10px; }
+.subbox { border: 1px dashed #888; border-radius: 8px; padding: 8px; background: #fafafa; }
+.subbox h4 { margin: 0 0 6px; font-size: 14px; }
+.note { color: #c0392b; margin: 6px 0 0; }
+
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; font-size: 14px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 4px; vertical-align: middle; }
+.info { min-height: 38px; padding: 8px 12px; background: #eef6ff; border-radius: 8px; font-size: 15px; }

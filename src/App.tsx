@@ -1,0 +1,238 @@
+import { useState } from "react";
+import { parseFoods } from "./data";
+import type { Food } from "./data";
+import "./App.css";
+
+const foods = parseFoods();
+
+type Column = "none" | "category" | "state" | "diet";
+type FilterColumn = "category" | "state" | "diet";
+type Rule = { column: FilterColumn; value: string };
+type Mode = "AND" | "OR";
+type ColorBy = "diet" | "spice";
+
+const filterColumns: FilterColumn[] = ["category", "state", "diet"];
+const spiceColors = ["#fde68a", "#fbbf24", "#f97316", "#dc2626", "#7f1d1d"];
+
+function uniqueValues(column: FilterColumn) {
+  return Array.from(new Set(foods.map((f) => f[column])));
+}
+
+function groupFoods(items: Food[], column: Column) {
+  if (column === "none") return { "All items": items };
+  const groups: Record<string, Food[]> = {};
+  for (const f of items) {
+    const key = f[column];
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(f);
+  }
+  return groups;
+}
+
+function matches(food: Food, rules: Rule[], mode: Mode) {
+  if (rules.length === 0) return true;
+  const results = rules.map((r) => food[r.column] === r.value);
+  return mode === "AND" ? results.every(Boolean) : results.some(Boolean);
+}
+
+function squareColor(f: Food, colorBy: ColorBy) {
+  if (colorBy === "diet") return f.diet === "Veg" ? "#3cb371" : "#e0533d";
+  return spiceColors[Math.min(Math.max(f.spice, 1), 5) - 1];
+}
+
+type SquaresProps = {
+  items: Food[];
+  rules: Rule[];
+  mode: Mode;
+  colorBy: ColorBy;
+  onHover: (f: Food | null) => void;
+};
+
+function Squares({ items, rules, mode, colorBy, onHover }: SquaresProps) {
+  return (
+    <div className="squares">
+      {items.map((f) => {
+        const on = matches(f, rules, mode);
+        return (
+          <div
+            key={f.name}
+            className={`sq ${on ? "" : "dim"}`}
+            style={{ background: squareColor(f, colorBy) }}
+            onMouseEnter={() => onHover(f)}
+            onMouseLeave={() => onHover(null)}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function App() {
+  const [column, setColumn] = useState<Column>("none");
+  const [subColumn, setSubColumn] = useState<Column>("none");
+  const [rules, setRules] = useState<Rule[]>([]);
+  const [mode, setMode] = useState<Mode>("AND");
+  const [colorBy, setColorBy] = useState<ColorBy>("diet");
+  const [hovered, setHovered] = useState<Food | null>(null);
+
+  const groups = groupFoods(foods, column);
+  const matchedCount = foods.filter((f) => matches(f, rules, mode)).length;
+  const sameColumn = column !== "none" && column === subColumn;
+  const useSub = column !== "none" && subColumn !== "none" && !sameColumn;
+
+  function addRule() {
+    setRules([...rules, { column: "category", value: uniqueValues("category")[0] }]);
+  }
+
+  function changeColumn(index: number, newColumn: FilterColumn) {
+    const copy = [...rules];
+    copy[index] = { column: newColumn, value: uniqueValues(newColumn)[0] };
+    setRules(copy);
+  }
+
+  function changeValue(index: number, newValue: string) {
+    const copy = [...rules];
+    copy[index] = { ...copy[index], value: newValue };
+    setRules(copy);
+  }
+
+  function removeRule(index: number) {
+    setRules(rules.filter((_, i) => i !== index));
+  }
+
+  return (
+    <div className="app">
+      <h1>Block Groups</h1>
+
+      <div className="toolbar">
+        <label>
+          Split by:{" "}
+          <select value={column} onChange={(e) => setColumn(e.target.value as Column)}>
+            <option value="none">None</option>
+            <option value="category">Category</option>
+            <option value="state">State</option>
+            <option value="diet">Diet</option>
+          </select>
+        </label>
+
+        <label>
+          Then split by:{" "}
+          <select value={subColumn} onChange={(e) => setSubColumn(e.target.value as Column)}>
+            <option value="none">None</option>
+            <option value="category">Category</option>
+            <option value="state">State</option>
+            <option value="diet">Diet</option>
+          </select>
+        </label>
+
+        <label>
+          Colour by:{" "}
+          <select value={colorBy} onChange={(e) => setColorBy(e.target.value as ColorBy)}>
+            <option value="diet">Diet</option>
+            <option value="spice">Spice level</option>
+          </select>
+        </label>
+
+        {sameColumn && <p className="note">Pick a different column for the subgroup.</p>}
+      </div>
+
+      <div className="legend">
+        {colorBy === "diet" ? (
+          <>
+            <span><i style={{ background: "#3cb371" }} /> Veg</span>
+            <span><i style={{ background: "#e0533d" }} /> Non-Veg</span>
+          </>
+        ) : (
+          spiceColors.map((c, i) => (
+            <span key={c}><i style={{ background: c }} /> Spice {i + 1}</span>
+          ))
+        )}
+      </div>
+
+      <div className="info">
+        {hovered
+          ? `${hovered.name} · ${hovered.category} · ${hovered.state} · ${hovered.diet} · spice ${hovered.spice} · ${hovered.calories} kcal`
+          : "Hover over a square to see the food"}
+      </div>
+
+      <div className="filters">
+        <h3>Filters</h3>
+        {rules.map((rule, i) => (
+          <div className="rule" key={i}>
+            <select
+              value={rule.column}
+              onChange={(e) => changeColumn(i, e.target.value as FilterColumn)}
+            >
+              {filterColumns.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <span>=</span>
+            <select value={rule.value} onChange={(e) => changeValue(i, e.target.value)}>
+              {uniqueValues(rule.column).map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+            <button onClick={() => removeRule(i)}>✕</button>
+          </div>
+        ))}
+        <button onClick={addRule}>+ Add filter</button>
+        {rules.length > 1 && (
+          <label style={{ marginLeft: 12 }}>
+            Combine with:{" "}
+            <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+              <option value="AND">AND</option>
+              <option value="OR">OR</option>
+            </select>
+          </label>
+        )}
+        <p>
+          Matched: {matchedCount} of {foods.length}
+        </p>
+      </div>
+
+      <div className="boxes">
+        {Object.entries(groups).map(([name, items]) => (
+          <div className="box" key={name}>
+            <h3>
+              {name} ({items.length})
+            </h3>
+
+            {useSub ? (
+              <div className="subboxes">
+                {Object.entries(groupFoods(items, subColumn)).map(([subName, subItems]) => (
+                  <div className="subbox" key={subName}>
+                    <h4>
+                      {subName} ({subItems.length})
+                    </h4>
+                    <Squares
+                      items={subItems}
+                      rules={rules}
+                      mode={mode}
+                      colorBy={colorBy}
+                      onHover={setHovered}
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <Squares
+                items={items}
+                rules={rules}
+                mode={mode}
+                colorBy={colorBy}
+                onHover={setHovered}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;
