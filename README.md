@@ -1,75 +1,42 @@
-# React + TypeScript + Vite
+# Block Groups
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive group and subgroup builder, made with **React + TypeScript** (Vite).
 
-Currently, two official plugins are available:
+Every row of a dataset is shown as a small coloured square. Squares sit inside boxes, and the boxes are the groups. Instead of a tree, flowchart or menu, you can see every item and exactly where it landed.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** https://block-groups.onrender.com
 
-## React Compiler
+## Dataset
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+41 South Indian foods with these columns: `name, category, state, diet, spice, calories`.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Split by a column:** group the squares by category, state or diet.
+- **Subgroups:** a second split puts boxes inside boxes (for example, state, then category).
+- **Filters with AND / OR:** add rules like `state = Tamil Nadu` and combine them. Matching squares stay bright and the rest fade out.
+- **Colour by:** switch between diet (veg / non-veg) and spice level.
+- **Details on hover:** hover a square to see the food's name, category, state, diet, spice and calories.
+- **Counts:** each group shows how many items it holds, and the filter shows how many items matched.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- React
+- TypeScript
+- Vite
+- Plain CSS
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run it locally
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+npm install
+npm run dev
 ```
+
+Then open http://localhost:5173
+
+## Ideas for next steps
+
+- Drag and drop squares between groups (dnd-kit)
+- Save custom groups
+- Animations when squares move between boxes
