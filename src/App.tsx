@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { parseFoods } from "./data";
 import type { Food } from "./data";
+import StackedBars from "./StackedBars";
+import ZoomFold from "./ZoomFold";
+import FoldPanels from "./FoldPanels";
+import { dietColors, spiceColors } from "./colors";
 import "./App.css";
 
 const foods = parseFoods();
@@ -10,9 +14,9 @@ type FilterColumn = "category" | "state" | "diet";
 type Rule = { column: FilterColumn; value: string };
 type Mode = "AND" | "OR";
 type ColorBy = "diet" | "spice";
+type View = "blocks" | "bars" | "zoom" | "fold";
 
 const filterColumns: FilterColumn[] = ["category", "state", "diet"];
-const spiceColors = ["#fde68a", "#fbbf24", "#f97316", "#dc2626", "#7f1d1d"];
 
 function uniqueValues(column: FilterColumn) {
   return Array.from(new Set(foods.map((f) => f[column])));
@@ -36,7 +40,7 @@ function matches(food: Food, rules: Rule[], mode: Mode) {
 }
 
 function squareColor(f: Food, colorBy: ColorBy) {
-  if (colorBy === "diet") return f.diet === "Veg" ? "#3cb371" : "#e0533d";
+  if (colorBy === "diet") return f.diet === "Veg" ? dietColors.veg : dietColors.nonVeg;
   return spiceColors[Math.min(Math.max(f.spice, 1), 5) - 1];
 }
 
@@ -68,6 +72,7 @@ function Squares({ items, rules, mode, colorBy, onHover }: SquaresProps) {
 }
 
 function App() {
+  const [view, setView] = useState<View>("blocks");
   const [column, setColumn] = useState<Column>("none");
   const [subColumn, setSubColumn] = useState<Column>("none");
   const [rules, setRules] = useState<Rule[]>([]);
@@ -76,7 +81,7 @@ function App() {
   const [hovered, setHovered] = useState<Food | null>(null);
 
   const groups = groupFoods(foods, column);
-  const matchedCount = foods.filter((f) => matches(f, rules, mode)).length;
+  const matchedItems = foods.filter((f) => matches(f, rules, mode));
   const sameColumn = column !== "none" && column === subColumn;
   const useSub = column !== "none" && subColumn !== "none" && !sameColumn;
 
@@ -105,6 +110,16 @@ function App() {
       <h1>Block Groups</h1>
 
       <div className="toolbar">
+        <label>
+          View:{" "}
+          <select value={view} onChange={(e) => setView(e.target.value as View)}>
+            <option value="blocks">Blocks</option>
+            <option value="bars">Stacked bars</option>
+            <option value="zoom">Zoom circles</option>
+            <option value="fold">Fold panels</option>
+          </select>
+        </label>
+
         <label>
           Split by:{" "}
           <select value={column} onChange={(e) => setColumn(e.target.value as Column)}>
@@ -139,8 +154,8 @@ function App() {
       <div className="legend">
         {colorBy === "diet" ? (
           <>
-            <span><i style={{ background: "#3cb371" }} /> Veg</span>
-            <span><i style={{ background: "#e0533d" }} /> Non-Veg</span>
+            <span><i style={{ background: dietColors.veg }} /> Veg</span>
+            <span><i style={{ background: dietColors.nonVeg }} /> Non-Veg</span>
           </>
         ) : (
           spiceColors.map((c, i) => (
@@ -152,7 +167,7 @@ function App() {
       <div className="info">
         {hovered
           ? `${hovered.name} · ${hovered.category} · ${hovered.state} · ${hovered.diet} · spice ${hovered.spice} · ${hovered.calories} kcal`
-          : "Hover over a square to see the food"}
+          : "Hover over a square or circle to see the food"}
       </div>
 
       <div className="filters">
@@ -191,46 +206,77 @@ function App() {
           </label>
         )}
         <p>
-          Matched: {matchedCount} of {foods.length}
+          Matched: {matchedItems.length} of {foods.length}
         </p>
       </div>
 
-      <div className="boxes">
-        {Object.entries(groups).map(([name, items]) => (
-          <div className="box" key={name}>
-            <h3>
-              {name} ({items.length})
-            </h3>
+      {view === "blocks" && (
+        <div className="boxes">
+          {Object.entries(groups).map(([name, items]) => (
+            <div className="box" key={name}>
+              <h3>
+                {name} ({items.length})
+              </h3>
 
-            {useSub ? (
-              <div className="subboxes">
-                {Object.entries(groupFoods(items, subColumn)).map(([subName, subItems]) => (
-                  <div className="subbox" key={subName}>
-                    <h4>
-                      {subName} ({subItems.length})
-                    </h4>
-                    <Squares
-                      items={subItems}
-                      rules={rules}
-                      mode={mode}
-                      colorBy={colorBy}
-                      onHover={setHovered}
-                    />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <Squares
-                items={items}
-                rules={rules}
-                mode={mode}
-                colorBy={colorBy}
-                onHover={setHovered}
-              />
-            )}
-          </div>
-        ))}
-      </div>
+              {useSub ? (
+                <div className="subboxes">
+                  {Object.entries(groupFoods(items, subColumn)).map(([subName, subItems]) => (
+                    <div className="subbox" key={subName}>
+                      <h4>
+                        {subName} ({subItems.length})
+                      </h4>
+                      <Squares
+                        items={subItems}
+                        rules={rules}
+                        mode={mode}
+                        colorBy={colorBy}
+                        onHover={setHovered}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Squares
+                  items={items}
+                  rules={rules}
+                  mode={mode}
+                  colorBy={colorBy}
+                  onHover={setHovered}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {view === "bars" && (
+        <StackedBars
+          items={matchedItems}
+          column={column}
+          subColumn={subColumn}
+          colorBy={colorBy}
+        />
+      )}
+
+      {view === "zoom" && (
+        <ZoomFold
+          items={matchedItems}
+          column={column}
+          subColumn={subColumn}
+          colorOf={(f) => squareColor(f, colorBy)}
+          onHover={setHovered}
+        />
+      )}
+
+      {view === "fold" && (
+        <FoldPanels
+          items={matchedItems}
+          column={column}
+          subColumn={subColumn}
+          colorOf={(f) => squareColor(f, colorBy)}
+          onHover={setHovered}
+        />
+      )}
     </div>
   );
 }
