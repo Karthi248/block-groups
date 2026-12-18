@@ -70,4 +70,3 @@ Then open `http://localhost:5173` in your browser.
 - [ ] **Drag and drop** squares between groups (`@dnd-kit`)
 - [ ] **Save** custom group configurations
 - [ ] **Smooth animations** when squares move between boxes
-- [ ] 
