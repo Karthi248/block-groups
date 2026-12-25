@@ -52,3 +52,59 @@ button { padding: 4px 10px; font-size: 15px; cursor: pointer; }
 
 .bar-group { margin-bottom: 16px; padding: 10px 12px; border: 1px solid #e2e2e2; border-radius: 10px; background: #fff; }
 .bar-group-title { font-weight: bold; margin-bottom: 6px; }
+
+/* ===== Drag & drop groups view (jars, card decks, bookshelf) ===== */
+.dg-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.dg-bar input[type="text"] { padding: 5px 8px; font-size: 16px; border: 1px solid #bbb; border-radius: 6px; }
+.dg-skins button { margin-right: 6px; border: 1px solid #bbb; background: #fff; border-radius: 8px; padding: 6px 12px; }
+.dg-skins button.dg-active { background: #1f3a6e; color: #fff; border-color: #1f3a6e; }
+.dg-or { color: #777; font-size: 14px; }
+.dg-hint { margin: 6px 0 12px; font-size: 14px; color: #555; max-width: 900px; }
+.dg-selbar { margin: 6px 0; font-size: 14px; color: #1f3a6e; }
+.dg-section-title { font-weight: bold; margin: 16px 0 6px; }
+
+.dg-groups { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.dg-group { border: 1px solid #d0d5e2; border-radius: 12px; padding: 10px; background: #fff; max-width: 100%; }
+.dg-sub { background: #f7f8fc; border-style: dashed; }
+.dg-subs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.dg-group-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.dg-spacer { flex: 1; }
+.dg-count { color: #555; }
+.dg-mini { font-size: 12px; padding: 2px 8px; }
+.dg-empty { color: #8a8fa3; font-size: 13px; padding: 6px; align-self: center; }
+
+.dg-draggable { touch-action: none; cursor: grab; }
+.dg-over { outline: 3px solid #4f7cff; outline-offset: 2px; }
+.dg-selected { outline: 3px solid #1f3a6e; outline-offset: 1px; }
+.dg-overlay { position: relative; cursor: grabbing; }
+.dg-badge { position: absolute; top: -8px; right: -8px; background: #1f3a6e; color: #fff; border-radius: 10px; font-size: 12px; padding: 1px 6px; }
+
+/* the "Not grouped" tray */
+.dg-tray { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; min-height: 64px; border: 2px dashed #b9c0d6; border-radius: 12px; background: #fbfbfe; }
+.dg-tray-shelf { align-items: flex-end; }
+
+/* jars */
+.dg-item-jars { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset -3px -3px 5px rgba(0, 0, 0, 0.25), inset 3px 3px 5px rgba(255, 255, 255, 0.4); }
+.dg-jar { width: 190px; }
+.dg-jar-lid { height: 12px; width: 70%; margin: 0 auto; background: #8d6e63; border-radius: 6px 6px 0 0; }
+.dg-jar-body { height: 170px; box-sizing: border-box; padding: 8px; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; gap: 4px; overflow-y: auto; border: 3px solid #a9c4d6; border-radius: 14px 14px 28px 28px; background: rgba(190, 225, 245, 0.28); }
+
+/* card decks */
+.dg-item-decks { width: 104px; height: 54px; box-sizing: border-box; border: 1px solid #aab; border-radius: 8px; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.dg-stripe { height: 10px; flex: none; }
+.dg-cardname { font-size: 12px; padding: 4px 6px; line-height: 1.2; }
+.dg-deck { box-sizing: border-box; min-width: 190px; min-height: 120px; padding: 10px; border: 2px dashed #c9cde0; border-radius: 12px; }
+.dg-deck-toggle { margin-bottom: 8px; }
+.dg-stack { position: relative; width: 156px; height: 86px; }
+.dg-stack-layer, .dg-stack-top { position: absolute; box-sizing: border-box; width: 140px; height: 70px; border-radius: 10px; border: 1px solid #aab; background: #fff; }
+.dg-stack-layer.dg-l2 { left: 12px; top: 12px; background: #e3e7f6; }
+.dg-stack-layer.dg-l1 { left: 6px; top: 6px; background: #eff1fa; }
+.dg-stack-top { left: 0; top: 0; padding: 8px; font-size: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+.dg-fan { display: flex; flex-wrap: wrap; gap: 6px; max-width: 460px; }
+
+/* bookshelf */
+.dg-item-shelf { width: 26px; box-sizing: border-box; border-radius: 3px 3px 0 0; border: 1px solid rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.dg-spine { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; max-height: 74px; overflow: hidden; text-overflow: ellipsis; }
+.dg-shelf { box-sizing: border-box; min-width: 220px; max-width: 420px; padding: 8px 8px 0; border-radius: 10px; background: #f6efe6; border: 1px solid #d9c7ad; }
+.dg-books { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; min-height: 96px; }
+.dg-plank { height: 10px; background: #8d6e63; border-radius: 0 0 6px 6px; margin: 0 -8px; }
