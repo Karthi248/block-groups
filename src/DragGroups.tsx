@@ -43,7 +43,8 @@ export default function DragGroups({ foods, matched, colorOf, onHover }: Props) 
   const [history, dispatch] = useReducer(historyReducer, foods, initHistory);
   const state = history.present;
 
-  const [skin, setSkin] = useState<Skin>("jars");
+  const [chosenSkin, setSkin] = useState<Skin>("jars");
+  const skin = fixedSkin ?? chosenSkin;
   const [selected, setSelected] = useState<string[]>([]);
   const [activeName, setActiveName] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
@@ -184,7 +185,7 @@ export default function DragGroups({ foods, matched, colorOf, onHover }: Props) 
       onDragCancel={() => setActiveName(null)}
     >
       <div className="dg-bar">
-        <div className="dg-skins">
+        <div className="dg-skins" hidden={!!fixedSkin}>
           {skins.map((s) => (
             <button
               key={s}
