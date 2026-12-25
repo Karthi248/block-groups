@@ -31,6 +31,7 @@ type Props = {
   matched: Food[];
   colorOf: (f: Food) => string;
   onHover: (f: Food | null) => void;
+  skin?: Skin;
 };
 
 function initHistory(foods: Food[]): History {
@@ -39,7 +40,7 @@ function initHistory(foods: Food[]): History {
 
 const skins: Skin[] = ["jars", "decks", "shelf"];
 
-export default function DragGroups({ foods, matched, colorOf, onHover }: Props) {
+export default function DragGroups({ foods, matched, colorOf, onHover, skin: fixedSkin }: Props) {
   const [history, dispatch] = useReducer(historyReducer, foods, initHistory);
   const state = history.present;
 
