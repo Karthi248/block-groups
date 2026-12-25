@@ -118,6 +118,7 @@ function App() {
             <option value="bars">Stacked bars</option>
             <option value="zoom">Zoom circles</option>
             <option value="fold">Fold panels</option>
+            <option value="drag">Drag &amp; drop groups</option>
           </select>
         </label>
 
@@ -274,6 +275,14 @@ function App() {
           items={matchedItems}
           column={column}
           subColumn={subColumn}
+          colorOf={(f) => squareColor(f, colorBy)}
+          onHover={setHovered}
+        />
+      )}
+      {view === "drag" && (
+        <DragGroups
+          foods={foods}
+          matched={matchedItems}
           colorOf={(f) => squareColor(f, colorBy)}
           onHover={setHovered}
         />
