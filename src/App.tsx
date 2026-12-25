@@ -4,6 +4,7 @@ import type { Food } from "./data";
 import StackedBars from "./StackedBars";
 import ZoomFold from "./ZoomFold";
 import FoldPanels from "./FoldPanels";
+import DragGroups from "./DragGroups";
 import { dietColors, spiceColors } from "./colors";
 import "./App.css";
 
@@ -14,7 +15,7 @@ type FilterColumn = "category" | "state" | "diet";
 type Rule = { column: FilterColumn; value: string };
 type Mode = "AND" | "OR";
 type ColorBy = "diet" | "spice";
-type View = "blocks" | "bars" | "zoom" | "fold";
+type View = "blocks" | "bars" | "zoom" | "fold" | "drag";
 
 const filterColumns: FilterColumn[] = ["category", "state", "diet"];
 
