@@ -15,7 +15,7 @@ type FilterColumn = "category" | "state" | "diet";
 type Rule = { column: FilterColumn; value: string };
 type Mode = "AND" | "OR";
 type ColorBy = "diet" | "spice";
-type View = "blocks" | "bars" | "zoom" | "fold" | "drag";
+type View = "blocks" | "bars" | "zoom" | "fold" | "jars" | "decks" | "shelf";
 
 const filterColumns: FilterColumn[] = ["category", "state", "diet"];
 
@@ -118,7 +118,9 @@ function App() {
             <option value="bars">Stacked bars</option>
             <option value="zoom">Zoom circles</option>
             <option value="fold">Fold panels</option>
-            <option value="drag">Drag &amp; drop groups</option>
+            <option value="jars">Jars</option>
+            <option value="decks">Card decks</option>
+            <option value="shelf">Bookshelf</option>
           </select>
         </label>
 
@@ -279,8 +281,9 @@ function App() {
           onHover={setHovered}
         />
       )}
-      {view === "drag" && (
+      {(view === "jars" || view === "decks" || view === "shelf") && (
         <DragGroups
+          skin={view}
           foods={foods}
           matched={matchedItems}
           colorOf={(f) => squareColor(f, colorBy)}
