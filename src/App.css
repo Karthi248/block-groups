@@ -108,3 +108,9 @@ button { padding: 4px 10px; font-size: 15px; cursor: pointer; }
 .dg-shelf { box-sizing: border-box; min-width: 220px; max-width: 420px; padding: 8px 8px 0; border-radius: 10px; background: #f6efe6; border: 1px solid #d9c7ad; }
 .dg-books { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; min-height: 96px; }
 .dg-plank { height: 10px; background: #8d6e63; border-radius: 0 0 6px 6px; margin: 0 -8px; }
+
+/* page tabs */
+.pages { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
+.pages button { padding: 8px 16px; font-size: 16px; border: 1px solid #1f3a6e; background: #fff; color: #1f3a6e; border-radius: 10px; }
+.pages button.active { background: #1f3a6e; color: #fff; }
+.page-hint { margin: 4px 0 12px; font-size: 14px; color: #555; max-width: 900px; }
